@@ -1,0 +1,4 @@
+New-Item .gitignore -ItemType File
+Add-Content .gitignore "state_*.png"
+Add-Content .gitignore ".mypy_cache/"
+Add-Content .gitignore ".vscode/"
