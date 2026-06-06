@@ -1,9 +1,9 @@
-# Colored Petri Net — Race Condition with Mutex Lock
+# Colored Petri Net - Race Condition with Mutex Lock
 
 > Exercise 05 · Colored Petri Nets I · M.Sc. Digital Technologies · Ostfalia University of Applied Sciences
 > **Grade: 100 / 100**
 
-A Colored Petri Net (CPN) simulation of a classic **race condition** scenario, where two concurrent programs compete to read and write a shared file — controlled by a **mutex lock** to enforce safe, sequential access.
+A Colored Petri Net (CPN) simulation of a classic **race condition** scenario, where two concurrent programs compete to read and write a shared file - controlled by a **mutex lock** to enforce safe, sequential access.
 
 Built with Python and the [SNAKES](https://snakes.ibisc.univ-evry.fr/) toolkit.
 
@@ -11,7 +11,7 @@ Built with Python and the [SNAKES](https://snakes.ibisc.univ-evry.fr/) toolkit.
 
 ## What is a Colored Petri Net?
 
-A Colored Petri Net extends classical Petri Nets by allowing tokens to carry **data values** (called "colors"). This makes it possible to model real-world concurrent systems where processes aren't just abstract dots — they have identity, state, and data.
+A Colored Petri Net extends classical Petri Nets by allowing tokens to carry **data values** (called "colors"). This makes it possible to model real-world concurrent systems where processes aren't just abstract dots - they have identity, state, and data.
 
 In this model:
 - **Tokens** represent programs (by process ID) and file contents (as tuples)
@@ -23,7 +23,7 @@ In this model:
 
 ## The Problem Being Modelled
 
-Two programs (`P1` and `P2`) want to read and then write to the same file (`file1.txt`). Without coordination, they could overwrite each other's changes — a classic **race condition**.
+Two programs (`P1` and `P2`) want to read and then write to the same file (`file1.txt`). Without coordination, they could overwrite each other's changes - a classic **race condition**.
 
 This model solves it using a **binary mutex lock** (`FileLock`):
 - Token `1` = lock is **free**
@@ -43,7 +43,7 @@ Only one program can hold the lock at a time, ensuring reads and writes happen a
 | `Program_wants_to_read` | `[1, 2]` | tInteger | Programs waiting to read (P1 and P2) |
 | `Program_has_read` | `[]` | tTuple | Programs holding a file snapshot |
 | `Program_has_written` | `[]` | tInteger | Programs that completed their write |
-| `FileLock` | `[1]` | tInteger | Mutex — `1` = free, `0` = held |
+| `FileLock` | `[1]` | tInteger | Mutex - `1` = free, `0` = held |
 
 ### Transitions
 
@@ -65,7 +65,7 @@ simulator.py runs up to 20 firing steps:
 4. Repeat until no transitions are enabled or limit is reached
 ```
 
-Each step produces a PNG file (`state_0_initial.png`, `state_1_ReadFile.png`, etc.) showing the net visually — tokens moving through places as programs acquire the lock, read the file, and write back.
+Each step produces a PNG file (`state_0_initial.png`, `state_1_ReadFile.png`, etc.) showing the net visually - tokens moving through places as programs acquire the lock, read the file, and write back.
 
 ---
 
@@ -96,7 +96,7 @@ After step 2:
 ## Project Structure
 
 ```
-├── main.py              # Entry point — creates net and runs simulation
+├── main.py              # Entry point - creates net and runs simulation
 ├── lib/
 │   ├── petri_net_task.py  # Net definition: places, transitions, arcs, guards
 │   └── simulator.py       # Simulation loop + PNG export at each step
@@ -137,11 +137,11 @@ This prints the state after each firing step and generates PNG files showing the
 
 ## Key Concepts Demonstrated
 
-- **Colored tokens** — tokens carry real data (process IDs, file tuples), not just counts
-- **Guard expressions** — transitions fire only when conditions are met (`lock == 1`)
-- **Mutex / mutual exclusion** — binary lock prevents concurrent file access
-- **Race condition prevention** — the net structurally enforces that only one program can read-then-write at a time
-- **Reachability** — the simulation explores firing sequences to verify safe behavior
+- **Colored tokens** - tokens carry real data (process IDs, file tuples), not just counts
+- **Guard expressions** - transitions fire only when conditions are met (`lock == 1`)
+- **Mutex / mutual exclusion** - binary lock prevents concurrent file access
+- **Race condition prevention** - the net structurally enforces that only one program can read-then-write at a time
+- **Reachability** - the simulation explores firing sequences to verify safe behavior
 
 ---
 
@@ -155,4 +155,4 @@ This prints the state after each firing step and generates PNG files showing the
 
 ---
 
-*Part of coursework for M.Sc. Digital Technologies — Ostfalia University of Applied Sciences, Germany.*
+*Part of coursework for M.Sc. Digital Technologies - Ostfalia University of Applied Sciences, Germany.*
